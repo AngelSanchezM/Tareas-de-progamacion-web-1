@@ -1,0 +1,41 @@
+@model IEnumerable<TiendaWeb.Models.Producto>
+@{ ViewData["Title"] = "Productos"; }
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">@TempData["Exito"]</div>
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Catálogo de Productos</h2>
+    <a asp-action="Crear" class="btn btn-primary">+ Nuevo</a>
+</div>
+
+<table class="table table-hover">
+  <thead><tr>
+    <th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th>
+  </tr></thead>
+  <tbody>
+    @foreach (var p in Model)
+    {
+    <tr>
+        <td><strong>@p.Nombre</strong></td>
+        <!-- Categoria ya fue cargada con Include() -->
+        <td><span class="badge bg-secondary">@p.Categoria?.Nombre</span></td>
+        <td>@p.Precio.ToString("C0")</td>
+        <td>
+          @if (p.Stock > 0)
+          { <span class="badge bg-success">@p.Stock</span> }
+          else
+          { <span class="badge bg-danger">Agotado</span> }
+        </td>
+        <td>
+          <a asp-action="Detalle" asp-route-id="@p.Id">Ver</a> |
+          <a asp-action="Editar"  asp-route-id="@p.Id">Editar</a> |
+          <a asp-action="Eliminar" asp-route-id="@p.Id"
+             class="text-danger">Eliminar</a>
+        </td>
+    </tr>
+    }
+  </tbody>
+</table>

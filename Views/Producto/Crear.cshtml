@@ -1,0 +1,59 @@
+@model TiendaWeb.Models.Producto
+
+@{
+    ViewData["Title"] = "Nuevo Producto";
+}
+
+<h2>Nuevo Producto</h2>
+
+<!-- asp-action="Crear" → el form hace POST a /Producto/Crear -->
+<form asp-action="Crear"
+      method="post">
+
+    <!-- Resumen de errores de validación -->
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger"></div>
+
+    <div class="mb-3">
+        <!-- label generado automáticamente con el nombre de la propiedad -->
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control"
+               placeholder="Nombre del producto" />
+        <span asp-validation-for="Nombre"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control"
+               type="number" step="0.01" />
+        <span asp-validation-for="Precio"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" class="form-control"
+               type="number" min="0" />
+        <span asp-validation-for="Stock"
+              class="text-danger"></span>
+    </div>
+    <!-- El dropdown se llena desde ViewBag.Categorias (cargado en el controlador) -->
+    <div class="mb-3">
+        <label asp-for="CategoriaId" class="form-label"></label>
+        <select asp-for="CategoriaId"
+            asp-items="ViewBag.Categorias"
+            class="form-select">
+        <option value="">-- Selecciona una categoría --</option>
+    </select>
+     <span asp-validation-for="CategoriaId" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Guardar
+    </button>
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
